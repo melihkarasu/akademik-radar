@@ -1,3 +1,13 @@
+/* Standalone Runtime Shim (akademik-radar) — zero-backend, zero-login, localStorage-only via VibeRuntime */
+window.__VIBE_STANDALONE__ = true;
+window.__VIBE_APP_ID__ = "akademik-radar";
+if (typeof window.isLoggedIn !== 'function') window.isLoggedIn = function () { return false; };
+if (typeof window.getCurrentUser !== 'function') window.getCurrentUser = function () { return null; };
+if (typeof window.syncAppUserData !== 'function') window.syncAppUserData = async function () { return null; };
+if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async function (aid, k, v) {
+  return window.VibeRuntime ? window.VibeRuntime.storage.set(aid, k, v) : false;
+};
+
 (function () {
   'use strict';
 
@@ -16,7 +26,7 @@
     if (typeof window.vibeSetHTML === 'function') {
       window.vibeSetHTML(el, html);
     } else {
-      el.innerHTML = html;
+      el.textContent = String(html == null ? '' : html);
     }
   };
 
@@ -840,6 +850,9 @@
       payload = await query3ApisCitingDirect(w, p, pp, cIdxVal);
     }
 
+    if (payload && payload.rateLimit && payload.rateLimit.message) {
+      notify(payload.rateLimit.message);
+    }
     setCached(cacheKey, payload);
     var list = payload.results || [];
     citingTotalCount = (payload.meta && payload.meta.count) || list.length;
@@ -1191,6 +1204,9 @@
       });
     }
 
+    if (payload && payload.rateLimit && payload.rateLimit.message) {
+      notify(payload.rateLimit.message);
+    }
     setCached(cacheKey, payload);
     currentWorks = payload.results || FALLBACK_WORKS;
     mainTotalCount = (payload.meta && payload.meta.count) || currentWorks.length;

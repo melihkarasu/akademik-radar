@@ -13,3 +13,7 @@ OpenAlex ve Crossref üzerinden 250M+ bilimsel yayını konu, yazar, kurum veya 
 ```bash
 npx serve .
 ```
+
+## Lisans
+
+Bu proje [MIT Lisansı](LICENSE) altında açık kaynak olarak paylaşılmıştır.
