@@ -4,6 +4,7 @@ OpenAlex ve Crossref üzerinden 250M+ bilimsel yayını konu, yazar, kurum veya 
 
 - **Canlı Demo (GitHub Pages):** https://melihkarasu.github.io/akademik-radar/
 - **Ana Proje (Monorepo):** [melihkarasu/VibeCodedApps](https://github.com/melihkarasu/VibeCodedApps)
+- **API Source:** OpenAlex API (api.openalex.org), Crossref API (api.crossref.org) & Semantic Scholar API
 
 ## Mimari & Gizlilik Özellikleri
 - **Sıfır Backend (Zero-Backend):** Tamamen tarayıcı üzerinde çalışır; kullanıcı verileri VibeRuntime üzerinden yalnızca localStorage içinde saklanır.
